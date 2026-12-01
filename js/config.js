@@ -8,8 +8,17 @@ const STORAGE_KEY_URL = 'almoxarifado_supabase_url';
 const STORAGE_KEY_KEY = 'almoxarifado_supabase_anon_key';
 
 // Credenciais padrão do projeto Supabase
-const DEFAULT_URL = 'https://vmejwbfwyrbucsbjetxh.supabase.co';
-const DEFAULT_KEY = 'sb_publishable_glM9Kx4YJDRpqL9R9AdtoA_dmnak0Om';
+const DEFAULT_URL = 'https://sgyhxnrqjyohjvxxnwvs.supabase.co';
+const DEFAULT_KEY = 'sb_publishable_WIdyTFfAgpkC-eQLxA7fiA_E_5dO82u';
+
+// Projeto antigo (pausado e substituído). Se algum navegador ainda tiver essa
+// URL salva no LocalStorage, descarta para usar as credenciais novas.
+const LEGACY_PROJECT_REFS = ['vmejwbfwyrbucsbjetxh'];
+const legacyStoredUrl = localStorage.getItem(STORAGE_KEY_URL) || '';
+if (LEGACY_PROJECT_REFS.some((ref) => legacyStoredUrl.includes(ref))) {
+  localStorage.removeItem(STORAGE_KEY_URL);
+  localStorage.removeItem(STORAGE_KEY_KEY);
+}
 
 export function sanitizeSupabaseUrl(url) {
   if (!url) return '';
